@@ -97,7 +97,11 @@ public class KubhalaBlockEntity extends CupboardBlockEntity {
     @Override
     protected void sound(SoundEvent event) {
         if (insert().closes()) super.sound(event);
-        else if (insert() == Insert.BOX && event == SoundEvents.BARREL_OPEN) super.sound(SoundEvents.WOOL_PLACE);
+        else if (insert() == Insert.BOX && event == SoundEvents.BARREL_OPEN)
+            //? if >=26.4 {
+            /*SoundEvents.WOOL.placeSound().ifPresent(s -> super.sound(s.value()));*/
+            //?} else
+            super.sound(SoundEvents.WOOL_PLACE);
     }
 
     @Override
@@ -152,7 +156,7 @@ public class KubhalaBlockEntity extends CupboardBlockEntity {
 
     @Override
     //? if >=1.20.5 {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(/*? if >=26.4 {*//*net.minecraft.core.HolderGetter.Provider*//*?} else {*/HolderLookup.Provider/*?}*/ registries) {
         return saveWithoutMetadata(registries);
     }
     //?} else {

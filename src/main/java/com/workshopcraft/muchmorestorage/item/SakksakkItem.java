@@ -113,6 +113,9 @@ public class SakksakkItem extends Item {
     private static void open(Level level, Player player, InteractionHand hand, ItemStack stack) {
         if (level.isClientSide()) return;
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> SakksakkMenu.held(id, inv, stack, hand), stack.getHoverName()));
+        //? if >=26.4 {
+        /*SoundEvents.WOOL.placeSound().ifPresent(s -> player.playSound(s, 0.6F, 1.2F));*/
+        //?} else
         player.playSound(SoundEvents.WOOL_PLACE, 0.6F, 1.2F);
     }
 

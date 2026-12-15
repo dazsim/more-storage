@@ -29,7 +29,14 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
+//? if >=26.4 {
+/*import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -117,8 +124,15 @@ public abstract class FurnitureBlock extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
+    //? if >=26.4 {
+    /*@Override
+    protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
+        return Optional.of(state.getValue(CONCRETE) ? BlockSoundSets.STONE : BlockSoundSets.WOOD);
+    }
+    *///?} else {
     @Override
     public SoundType getSoundType(BlockState state) { return state.getValue(CONCRETE) ? SoundType.STONE : SoundType.WOOD; }
+    //?}
 
     @Override
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
@@ -196,6 +210,9 @@ public abstract class FurnitureBlock extends BaseEntityBlock {
             }
             be.settleEnd = 0;
             level.setBlock(pos, state.setValue(ASSEMBLED, true), 3);
+            //? if >=26.4 {
+            /*state.getSounds(level).placeSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 0.8F, 1.1F));
+            *///?} else
             level.playSound(null, pos, getSoundType(state).getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.1F);
         }
     }

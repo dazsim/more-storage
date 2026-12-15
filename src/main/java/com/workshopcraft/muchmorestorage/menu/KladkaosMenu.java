@@ -29,7 +29,7 @@ public class KladkaosMenu extends ChestMenu {
         Player player = inv.player;
         for (int i = 0; i < KladkaosBlockEntity.RAIL.length; i++) {
             final int hook = i;
-            addSlot(new Slot(rail, i, RAIL_X, RAIL_Y + i * 18) {
+            addSlot(new Slot(rail, i, RAIL_X, RAIL_Y + i * 18/*? if >=26.4 {*//*, Slot.Section.CONTAINER*//*?}*/) {
                 @Override
                 public boolean mayPlace(ItemStack stack) { return KladkaosBlockEntity.railSlot(player, stack) == hook; }
 

@@ -95,6 +95,9 @@ public class CrateBlock extends FurnitureBlock {
         if (player != null) tell(player, done ? Component.translatable("message.muchmorestorage.flatpack_crate.assembled")
                 : Component.translatable("message.muchmorestorage.flatpack_crate.turn", step, TURNS));
         if (done) {
+            //? if >=26.4 {
+            /*SoundEvents.WOOD.placeSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 1F, 0.8F));*/
+            //?} else
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
             if (level.getRandom().nextInt(4) == 0) {
                 Block.popResource(level, pos.above(), new ItemStack(ModContent.LEFTOVER_SCREW));

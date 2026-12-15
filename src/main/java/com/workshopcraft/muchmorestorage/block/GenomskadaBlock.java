@@ -23,7 +23,14 @@ import net.minecraft.world.level.Level;
 //? if >=1.20.5 && <26.3
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -71,8 +78,15 @@ public class GenomskadaBlock extends FurnitureBlock {
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
 
+    //? if >=26.4 {
+    /*@Override
+    protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
+        return Optional.of(BlockSoundSets.STONE);
+    }
+    *///?} else {
     @Override
     public SoundType getSoundType(BlockState state) { return SoundType.STONE; }
+    //?}
 
     private static @Nullable String lidOf(ItemStack held) {
         //? if >=26.1 {

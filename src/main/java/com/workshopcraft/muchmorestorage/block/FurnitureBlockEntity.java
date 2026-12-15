@@ -32,7 +32,7 @@ public abstract class FurnitureBlockEntity extends CupboardBlockEntity {
 
     @Override
     //? if >=1.20.5 {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(/*? if >=26.4 {*//*net.minecraft.core.HolderGetter.Provider*//*?} else {*/HolderLookup.Provider/*?}*/ registries) {
         return saveWithoutMetadata(registries);
     }
     //?} else {

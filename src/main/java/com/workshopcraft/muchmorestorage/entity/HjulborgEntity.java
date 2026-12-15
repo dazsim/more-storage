@@ -109,7 +109,7 @@ public class HjulborgEntity extends Entity {
     public void tick() {
         super.tick();
         lidO = lid;
-        lid = Mth.clamp(lid + (entityData.get(VIEWERS) > 0 ? 0.1F : -0.1F), 0F, 1F);
+        lid = /*? if >=26.4 {*//*Math.clamp*//*?} else {*/Mth.clamp/*?}*/(lid + (entityData.get(VIEWERS) > 0 ? 0.1F : -0.1F), 0F, 1F);
         if (level().isClientSide()) return;
         if (wobble() > 0) entityData.set(WOBBLE, wobble() - 1);
         if (!supported(getBoundingBox())) {
@@ -228,6 +228,9 @@ public class HjulborgEntity extends Entity {
         if (!(source.getDirectEntity() instanceof Player p) || isRemoved()) return false;
         if (!isEmpty()) {
             entityData.set(WOBBLE, 10);
+            //? if >=26.4 {
+            /*SoundEvents.WOOD.hitSound().ifPresent(s -> level().playSound(null, getX(), getY(), getZ(), s, SoundSource.BLOCKS, 0.6F, 1.0F));*/
+            //?} else
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6F, 1.0F);
             tell(p, "message.muchmorestorage.hjulborg.full");
             return true;
@@ -236,6 +239,9 @@ public class HjulborgEntity extends Entity {
             ItemStack out = asItem();
             if (!p.getInventory().add(out)) Block.popResource(level(), blockPosition(), out);
         }
+        //? if >=26.4 {
+        /*SoundEvents.WOOD.breakSound().ifPresent(s -> level().playSound(null, getX(), getY(), getZ(), s, SoundSource.BLOCKS, 0.6F, 1.0F));*/
+        //?} else
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.6F, 1.0F);
         discard();
         return true;

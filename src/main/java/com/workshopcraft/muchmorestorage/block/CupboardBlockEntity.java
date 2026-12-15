@@ -270,7 +270,7 @@ public class CupboardBlockEntity extends RandomizableContainerBlockEntity implem
 
     @Override
     //? if >=1.20.5 {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(/*? if >=26.4 {*//*net.minecraft.core.HolderGetter.Provider*//*?} else {*/HolderLookup.Provider/*?}*/ registries) {
     //?} else
     /*public CompoundTag getUpdateTag() {*/
         CompoundTag tag = new CompoundTag();

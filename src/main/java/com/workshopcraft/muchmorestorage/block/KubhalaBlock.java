@@ -10,6 +10,8 @@ import com.workshopcraft.muchmorestorage.registry.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+//? if >=26.4
+/*import net.minecraft.sounds.SoundEvents;*/
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
@@ -34,7 +36,14 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
+//? if >=26.4 {
+/*import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -114,8 +123,15 @@ public class KubhalaBlock extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
+    //? if >=26.4 {
+    /*@Override
+    protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
+        return Optional.of(state.getValue(CONCRETE) ? BlockSoundSets.STONE : BlockSoundSets.WOOD);
+    }
+    *///?} else {
     @Override
     public SoundType getSoundType(BlockState state) { return state.getValue(CONCRETE) ? SoundType.STONE : SoundType.WOOD; }
+    //?}
 
     @Override
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
@@ -166,6 +182,9 @@ public class KubhalaBlock extends BaseEntityBlock {
             held.consume(1, player);
             //?} else
             /*if (!player.getAbilities().instabuild) held.shrink(1);*/
+            //? if >=26.4 {
+            /*SoundEvents.WOOD.placeSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 0.8F, 1.2F));*/
+            //?} else
             level.playSound(null, pos, SoundType.WOOD.getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.2F);
         }
         return true;
@@ -181,6 +200,9 @@ public class KubhalaBlock extends BaseEntityBlock {
             held.shrink(1);
             level.setBlock(pos, state.setValue(INSERT, Insert.BOX).setValue(FITTED, true), 3);
             be.fillBox(box.colour, contents, name);
+            //? if >=26.4 {
+            /*SoundEvents.WOOL.placeSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 0.8F, 1.0F));*/
+            //?} else
             level.playSound(null, pos, SoundType.WOOL.getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.0F);
         }
         return true;
@@ -244,6 +266,9 @@ public class KubhalaBlock extends BaseEntityBlock {
             }
             be.settleEnd = 0;
             level.setBlock(pos, state.setValue(ASSEMBLED, true), 3);
+            //? if >=26.4 {
+            /*state.getSounds(level).placeSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 0.8F, 1.1F));
+            *///?} else
             level.playSound(null, pos, getSoundType(state).getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.1F);
         }
     }

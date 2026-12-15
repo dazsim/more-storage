@@ -30,10 +30,17 @@ public class KladkaosScreen extends ContainerScreen {
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*public void extractBackground(GuiGraphicsExtractor g) {
+        rail(g);
+        super.extractBackground(g);
+    }
+    *///?} else {
     public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) {
         rail(g);
         super.extractBackground(g, mx, my, pt);
     }
+    //?}
 
     private void rail(GuiGraphicsExtractor g) {
     //?} else {
@@ -66,9 +73,15 @@ public class KladkaosScreen extends ContainerScreen {
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*protected boolean hasClickedOutside(double mx, double my) {
+        return super.hasClickedOutside(mx, my) && !onRail(mx, my);
+    }
+    *///?} else {
     protected boolean hasClickedOutside(double mx, double my, int left, int top) {
         return super.hasClickedOutside(mx, my, left, top) && !onRail(mx, my);
     }
+    //?}
     //?} else {
     /*@Override
     protected boolean hasClickedOutside(double mx, double my, int left, int top, int button) {

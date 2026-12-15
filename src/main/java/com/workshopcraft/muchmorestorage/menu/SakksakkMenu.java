@@ -44,7 +44,7 @@ public class SakksakkMenu extends AbstractContainerMenu {
         this.locked = locked;
         box.startOpen(inv.player);
         for (int x = 0; x < 9; x++) {
-            addSlot(new Slot(box, x, 8 + x * 18, 18) {
+            addSlot(new Slot(box, x, 8 + x * 18, 18/*? if >=26.4 {*//*, Slot.Section.CONTAINER*//*?}*/) {
                 @Override
                 public boolean mayPlace(ItemStack stack) { return SakksakkItem.fits(stack); }
             });
@@ -55,10 +55,13 @@ public class SakksakkMenu extends AbstractContainerMenu {
         for (int x = 0; x < 9; x++) addSlot(slot(inv, x, 8 + x * 18, 107));
     }
 
+    //? if >=26.4
+    /*private static Slot.Section playerSection(int index) { return index < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY; }*/
+
     // the slot holding the open box cannot be touched
     private Slot slot(Inventory inv, int index, int x, int y) {
-        if (index != locked) return new Slot(inv, index, x, y);
-        return new Slot(inv, index, x, y) {
+        if (index != locked) return new Slot(inv, index, x, y/*? if >=26.4 {*//*, playerSection(index)*//*?}*/);
+        return new Slot(inv, index, x, y/*? if >=26.4 {*//*, playerSection(index)*//*?}*/) {
             @Override
             public boolean mayPickup(Player player) { return false; }
 
