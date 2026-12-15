@@ -47,7 +47,7 @@ public class MuchMoreStorageFabricClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, MuchMoreStorage.id("bokwurm"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) BokwurmRenderer::new);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, MuchMoreStorage.id("ladstapel"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) LadstapelRenderer::new);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, MuchMoreStorage.id("genomskada"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) GenomskadaRenderer::new);
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, MuchMoreStorage.id("crate"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) CrateRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, MuchMoreStorage.id("flatpack_crate"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) CrateRenderer::new);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, MuchMoreStorage.id("kladkaos"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) KladkaosRenderer::new);
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, MuchMoreStorage.id("hjulborg"), (net.minecraft.client.renderer.entity.EntityRendererProvider) HjulborgRenderer::new);
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, MuchMoreStorage.id("kladkaos"), (net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor) (menu, inv, title) -> new com.workshopcraft.muchmorestorage.client.KladkaosScreen((net.minecraft.world.inventory.ChestMenu) menu, inv, title));
